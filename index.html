@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI or Human? Quiz</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ホーム画面 -->
+  <section id="home" class="mode">
+    <div class="container">
+      <h1>AI or Human?</h1>
+      <p class="subtitle">名言を見て、AIが作ったか人間の言葉かを当てよう</p>
+      <button onclick="startSingle()">1人で遊ぶ</button>
+      <button onclick="startVS()">対戦モード</button>
+    </div>
+  </section>
+
+  <!-- 一人プレイ -->
+  <section id="single-mode" class="mode hidden">
+    <div class="container">
+      <h2>名言クイズ</h2>
+      <div class="quote-box">
+        <p id="quote"></p>
+      </div>
+      <div id="single-choices" class="choices">
+        <button onclick="answerSingle('AI')">AI</button>
+        <button onclick="answerSingle('Human')">Human</button>
+      </div>
+      <p id="single-score"></p>
+      <button class="back" onclick="goHome()">ホームに戻る</button>
+    </div>
+  </section>
+
+  <!-- 対戦モード -->
+  <section id="vs-mode" class="mode hidden">
+    <div class="container">
+      <h2>対戦モード ⚔️</h2>
+
+      <div class="scoreboard">
+        <div class="player">
+          <h3>Player 1</h3>
+          <p id="p1-score">0</p>
+        </div>
+        <div class="player">
+          <h3>Player 2</h3>
+          <p id="p2-score">0</p>
+        </div>
+      </div>
+
+      <p id="turn-indicator">Player 1の番！</p>
+
+      <div class="quote-box">
+        <p id="vs-quote"></p>
+      </div>
+
+      <div id="vs-choices" class="choices">
+        <button onclick="answerVS('AI')">AI</button>
+        <button onclick="answerVS('Human')">Human</button>
+      </div>
+
+      <button class="back" onclick="goHome()">ホームに戻る</button>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
